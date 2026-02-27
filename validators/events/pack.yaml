@@ -4,7 +4,7 @@ kind: library
 publisher: Greentic
 
 authors:
-  - "greentic-ai"
+  - "greenticai"
 
 description: "Events domain validator component pack."
 
@@ -33,3 +33,4 @@ assets: []
 dependencies: []
 
 extensions: {}
+

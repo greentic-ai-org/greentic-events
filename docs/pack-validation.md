@@ -7,7 +7,7 @@ This repository ships a WASM component that implements the
 
 - Component crate: `crates/greentic-events-pack-validator`
 - Pack source: `validators/events/`
-- OCI target: `oci://ghcr.io/greentic-ai/validators/events:<ver>`
+- OCI target: `oci://ghcr.io/greenticai/validators/events:<ver>`
 
 ## Diagnostics
 
@@ -43,7 +43,7 @@ extensions:
     version: "1.0.0"
     inline:
       validators:
-        - ref: "oci://ghcr.io/greentic-ai/validators/events:<ver>"
+        - ref: "oci://ghcr.io/greenticai/validators/events:<ver>"
           world: "greentic:pack-validate/pack-validator@0.1.0"
 ```
 
@@ -57,3 +57,4 @@ scripts/build_validators_pack.sh
 ```
 
 This produces `validators/events/dist/validators-events.gtpack`.
+

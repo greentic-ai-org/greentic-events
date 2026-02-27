@@ -49,8 +49,9 @@ jobs:
         run: |
           VERSION=$(grep '^version:' validators/events/pack.yaml | head -n1 | awk '{print $2}' | tr -d '"')
           oras login ghcr.io -u "${GITHUB_ACTOR}" -p "${GHCR_TOKEN}"
-          oras push ghcr.io/greentic-ai/validators/events:${VERSION} \
+          oras push ghcr.io/greenticai/validators/events:${VERSION} \
             validators/events/dist/validators-events.gtpack:application/octet-stream
       - name: Publish crates
         run: |
           cargo publish -p greentic-events --all-features
+

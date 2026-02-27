@@ -98,10 +98,10 @@ These stay string-based only; greentic-events does not ship typed repo event enu
 See `docs/secrets-events.md` for recommended secrets topic patterns and example payloads (redacted metadata only; no secret values).
 
 ## Default providers (OCI)
-`greentic-events-providers` is published as an OCI artifact at `oci://ghcr.io/greentic-ai/greentic-events-providers:latest`. Pull it with your OCI client (for example, `oras pull ghcr.io/greentic-ai/greentic-events-providers:latest -o /tmp/greentic-events-providers`) and point the CLI or your host at that directory:
+`greentic-events-providers` is published as an OCI artifact at `oci://ghcr.io/greenticai/greentic-events-providers:latest`. Pull it with your OCI client (for example, `oras pull ghcr.io/greenticai/greentic-events-providers:latest -o /tmp/greentic-events-providers`) and point the CLI or your host at that directory:
 
 ```
-oras pull ghcr.io/greentic-ai/greentic-events-providers:latest -o /tmp/greentic-events-providers
+oras pull ghcr.io/greenticai/greentic-events-providers:latest -o /tmp/greentic-events-providers
 cargo run --bin greentic-events-cli -- --pack /tmp/greentic-events-providers
 ```
 - Optional helper: `./scripts/pull_providers.sh [dest_dir]` uses `oras` to fetch the pack locally for quick inspection. This lives at the scripting/CLI layer so the core crate remains transport-agnostic.
@@ -116,3 +116,4 @@ See `src/runner.rs` for adapter structs you can back with the Greentic runner to
 - Run `ci/local_check.sh` before pushing (fmt, clippy -D warnings, tests).
 - GitHub Actions `.github/workflows/ci.yml` runs the same checks.
 - `.github/workflows/publish.yml` is wired for crates.io publishing via `CARGO_REGISTRY_TOKEN` but currently skips because this crate is `publish = false`; flip that and remove the skip when ready to publish.
+
