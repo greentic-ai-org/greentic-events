@@ -18,7 +18,7 @@ edition = "2024"
 rust-version = "1.89"
 license = "MIT"
 description = "Greentic event fabric core: publish/subscribe routing, reliability, ACLs, observability, and pack-driven provider/bridge discovery."
-repository = "https://github.com/greentic-ai/greentic-events"
+repository = "https://github.com/greenticai/greentic-events"
 readme = "README.md"
 
 [dependencies]
@@ -65,3 +65,4 @@ path = "src/bin/greentic-events-test.rs"
 [[bin]]
 name = "greentic-events-fixture"
 path = "src/bin/greentic-events-fixture.rs"
+

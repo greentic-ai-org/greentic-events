@@ -23,7 +23,7 @@ Each pack exports one or more `events.providers.<name>` descriptors that `greent
 | Source | How to point to it |
 | --- | --- |
 | **Local path** | `--pack ./providers/local/<PROVIDER>` or `--pack` plus `greentic.yaml` pointing at a repo checkout |
-| **OCI / GHCR** | `./scripts/events_provider_fetch.sh --provider <PROVIDER> --pack-root ./providers/cache --oci-ref ghcr.io/greentic-ai/<PROVIDER>:latest` to fetch, then point `--pack` at the cached directory |
+| **OCI / GHCR** | `./scripts/events_provider_fetch.sh --provider <PROVIDER> --pack-root ./providers/cache --oci-ref ghcr.io/greenticai/<PROVIDER>:latest` to fetch, then point `--pack` at the cached directory |
 
 ### Selection precedence
 
@@ -32,7 +32,7 @@ When multiple providers exist, Greentic resolves them in this order:
 1. **Explicit CLI flag** (`--pack`, `--provider`, or any host-specific override passed at startup). That invocation wins everything else.
 2. **Project config** (`greentic.yaml` under the project root) that enables/disables named providers.
 3. **Environment variables** (for example, `GREENTIC_EVENTS_PROVIDER` or other runner-specific overrides that point to a provider pack).
-4. **Default provider** baked into the runner (commonly `ghcr.io/greentic-ai/greentic-events-providers:latest`).
+4. **Default provider** baked into the runner (commonly `ghcr.io/greenticai/greentic-events-providers:latest`).
 
 The CLI or runner can disable a provider by setting `enabled: false` in `greentic.yaml` even when a pack is present on disk.
 
@@ -72,7 +72,7 @@ cargo run --bin greentic-events-cli -- --pack "./providers/local/${PROVIDER}"
 ./scripts/events_provider_fetch.sh \
   --provider greentic-events-providers \
   --pack-root ./providers/cache \
-  --oci-ref ghcr.io/greentic-ai/greentic-events-providers:latest
+  --oci-ref ghcr.io/greenticai/greentic-events-providers:latest
 ```
 2. Run with the cached pack:
 ```bash
@@ -94,7 +94,7 @@ events:
       mode: webhook
       mock: false
     - name: ${PROVIDER}-mock
-      pack: oci://ghcr.io/greentic-ai/${PROVIDER}:latest
+      pack: oci://ghcr.io/greenticai/${PROVIDER}:latest
       enabled: true
       mode: poll
       mock: true
@@ -159,3 +159,4 @@ Gate every change that touches packs or provider selection with:
 4. `./scripts/events_provider_smoke.sh` to confirm CLI compatibility.
 
 `ci/local_check.sh` already bundles these steps, so wire your CI job (see `.github/workflows/ci.yml`) to run that script with `CLI_SMOKE=1`. Publish only when all of the above succeed.
+

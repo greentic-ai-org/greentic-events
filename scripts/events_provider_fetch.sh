@@ -33,7 +33,7 @@ fi
 
 PACK_ROOT="${PACK_ROOT:-${DEFAULT_ROOT}}"
 DEST_DIR="${PACK_ROOT%/}/${PROVIDER_NAME}"
-OCI_REF="${OCI_REF:-ghcr.io/greentic-ai/${PROVIDER_NAME}:latest}"
+OCI_REF="${OCI_REF:-ghcr.io/greenticai/${PROVIDER_NAME}:latest}"
 
 if ! command -v oras >/dev/null 2>&1; then
   echo "oras is required but missing; install it (https://oras.land) and retry." >&2
@@ -46,3 +46,4 @@ oras pull "${OCI_REF}" -o "${DEST_DIR}"
 
 echo "Pack available at ${DEST_DIR}"
 echo "Inspect with: cargo run --bin greentic-events-cli -- --pack \"${DEST_DIR}\""
+

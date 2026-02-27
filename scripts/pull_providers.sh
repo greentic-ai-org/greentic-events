@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-IMAGE="${IMAGE:-ghcr.io/greentic-ai/greentic-events-providers:latest}"
+IMAGE="${IMAGE:-ghcr.io/greenticai/greentic-events-providers:latest}"
 DEST="${1:-./dist/greentic-events-providers}"
 
 if ! command -v oras >/dev/null 2>&1; then
@@ -13,3 +13,4 @@ mkdir -p "${DEST}"
 echo "Pulling ${IMAGE} into ${DEST} ..."
 oras pull "${IMAGE}" -o "${DEST}"
 echo "Done. Inspect with: cargo run --bin greentic-events-cli -- --pack ${DEST}"
+
